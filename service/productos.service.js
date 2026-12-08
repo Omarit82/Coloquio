@@ -39,7 +39,7 @@ const eliminarProducto = async (id) => {
     /*Valido que el producto exista */
     const productoExistente = await repositorio.obtenerPorId(id);
     if (!productoExistente || productoExistente == null) {
-        throw new Error("Producto no encontrado");
+        return null;
     }
     return await repositorio.eliminarProducto(id);
 }

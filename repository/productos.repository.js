@@ -38,7 +38,6 @@ const obtenerTodos = async (categoria) => {
 const obtenerPorId = async (id) => {
     try {
         const arreglo = await db.execute('SELECT * FROM productos WHERE id = ?', [parseInt(id)]);
-        console.log('Resultado de la consulta:', arreglo);
         return arreglo.length>0?arreglo[0]:null;
     } catch (error) {
         throw new Error('Fallo en conexion a la base de datos');
