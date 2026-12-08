@@ -41,8 +41,7 @@ const obtenerPorId = async (id) => {
         console.log('Resultado de la consulta:', arreglo);
         return arreglo.length>0?arreglo[0]:null;
     } catch (error) {
-        console.error('Error al obtener el producto por ID de la base de datos:', error);
-        throw new Error('Error al obtener el producto por ID de la base de datos');
+        throw new Error('Fallo en conexion a la base de datos');
     }
 }
 
@@ -52,10 +51,10 @@ const actualizarProducto = async (id, nuevo) => {
         const { nombre, descripcion, precio, stock, categoria } = nuevo;
         const query = 'UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, categoria = ? WHERE id = ?';
         const resultado = await db.execute(query, [nombre, descripcion, precio, stock, categoria, id]);
+        resultado.producto_actualizado = nuevo;
         return resultado;
     } catch (error) {
-        console.error('Error al actualizar el producto en la base de datos:', error);
-        throw new Error('Error al actualizar el producto en la base de datos');
+        throw new Error('Fallo en conexion a la base de datos');
     }
 }
 
@@ -66,8 +65,7 @@ const eliminarProducto = async (id) => {
         const resultado = await db.execute(query, [id]);
         return resultado;
     } catch (error) {
-        console.error('Error al eliminar el producto de la base de datos:', error);
-        throw new Error('Error al eliminar el producto de la base de datos');
+        throw new Error('Fallo en conexion a la base de datos');
     }
 }
 

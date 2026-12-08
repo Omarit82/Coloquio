@@ -52,9 +52,9 @@ const actualizarProducto = async(req, res) => {
     try {
         const productoActualizado = await service.actualizarProducto(req.params.id, req.body);
         if (productoActualizado) {
-            res.status(200).json({ mensaje: "Producto actualizado correctamente", informacion: productoActualizado });
+            res.status(200).json({ mensaje: "Producto actualizado correctamente", producto: productoActualizado.producto_actualizado });
         } else if(productoActualizado === undefined){
-            res.status(400).json({ mensaje: "No se pudo actualizar el producto, faltan datos obligatorios - Bad Request" });
+            res.status(400).json({ mensaje: `No se pudo actualizar el producto, faltan datos obligatorios ` });
         }
         else{
             res.status(404).json({ mensaje: "Producto no encontrado" });
