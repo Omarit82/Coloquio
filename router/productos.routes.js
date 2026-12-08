@@ -1,16 +1,17 @@
-const express = require('express');
-const productosRouter = express.Router();
-const productosController = require('../controller/productos.controller.js');
+const {cargarProducto,obtenerTodos,obtenerPorId,actualizarProducto,eliminarProducto} = require('../controller/productos.controller.js');
+const { Router } = require('express');
+
+const productosRouter = Router();
+
 /*CRUD para productos */
 /*Create*/
-productosRouter.post('/',productosController.cargarProducto);
+productosRouter.post('/',cargarProducto);
 /*Read */
-productosRouter.get('/',productosController.obtenerTodos);
-productosRouter.get('/:id',productosController.obtenerPorId);
+productosRouter.get('/',obtenerTodos);
+productosRouter.get('/:id',obtenerPorId);
 /*Update */
-productosRouter.put('/:id',productosController.actualizarProducto);
+productosRouter.put('/:id',actualizarProducto);
 /*Delete */
-productosRouter.delete('/:id',productosController.eliminarProducto);
-
+productosRouter.delete('/:id',eliminarProducto);
 
 module.exports = productosRouter;

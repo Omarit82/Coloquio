@@ -12,10 +12,10 @@ const cargarProducto = async (producto) => {
         const query = 'INSERT INTO productos (nombre, descripcion, precio, stock, categoria) VALUES (?, ?, ?, ?, ?)';
         /**ejeutamos la consulta incluyendo los valores */
         const resultado = await db.execute(query, [nombre, descripcion, precio, stock, categoria]);
+        resultado.producto = producto;
         return resultado;
     } catch (error) {
-        console.error('Error al cargar el producto en la base de datos:', error);
-        throw new Error('Error al cargar el producto en la base de datos');
+        throw new Error('Fallo en conexion a la base de datos');
     }
 }
 
@@ -30,8 +30,7 @@ const obtenerTodos = async (categoria) => {
         const productos = await db.execute('SELECT * FROM productos');
         return productos;
     } catch (error) {
-        console.error('Error al obtener los productos de la base de datos:', error);
-        throw new Error('Error al obtener los productos de la base de datos');
+        throw new Error('Fallo en conexion a la base de datos');
     }
 }
 

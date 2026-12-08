@@ -6,8 +6,7 @@ const rutaMetodo = require('./middleware/info');
 
 /*Definimos el puerto */
 const PORT = 3000;
-/*Creamos el router para el CRUD */
-const router = express.Router();
+
 /*Se ejecuta la conexión a la base de datos */
 conexionDB();
 

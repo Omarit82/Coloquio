@@ -7,7 +7,8 @@ const pool = mysql.createPool({
     password: '',
     database: 'kiosko',
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
 const conexionDB = async () => {
@@ -16,7 +17,7 @@ const conexionDB = async () => {
         console.log('Conexion exitosa a la base de datos MySQL');
         conn.release();
     } catch (error) {
-        console.error('Error al conectar a la BD:', error.message);
+        console.error('Error al conectar a la BD:', error.code);
     }
 };
 
